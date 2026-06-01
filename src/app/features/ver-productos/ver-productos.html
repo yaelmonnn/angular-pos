@@ -1,0 +1,21 @@
+@if (cargando()) {
+  <p>Cargando productos...</p>
+}
+
+@if (error()) {
+  <p class="text-red-500">{{ error() }}</p>
+}
+
+@if (!cargando()) {
+  @for (producto of productos(); track producto.uuid) {
+    <div class="border rounded-lg p-4">
+      <h3>{{ producto.nombre }}</h3>
+      <p>Categoría: {{ producto.categoria }}</p>
+      <p>Cantidad: {{ producto.cantidad }}</p>
+      <p>Precio: {{ producto.precio }}</p>
+      <p>Estado: {{ producto.estado ? 'Activo' : 'Inactivo' }}</p>
+    </div>
+  } @empty {
+    <p>No hay productos registrados.</p>
+  }
+}

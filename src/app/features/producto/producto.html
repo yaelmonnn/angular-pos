@@ -1,0 +1,107 @@
+<h1 class="text-2xl font-bold mb-6">
+  Crear Producto
+</h1>
+
+<form
+  [formGroup]="productoForm"
+  (ngSubmit)="onSubmit()"
+  class="space-y-4"
+>
+
+  <div>
+
+    <input
+      type="text"
+      formControlName="nombre"
+      placeholder="Nombre"
+      class="w-full rounded-lg border p-3"
+    >
+
+    @if (
+      productoForm.get('nombre')?.invalid &&
+      productoForm.get('nombre')?.touched
+    ) {
+
+      <p class="text-sm text-red-500">
+        Nombre inválido
+      </p>
+
+    }
+
+  </div>
+
+  <div>
+
+    <input
+      type="text"
+      formControlName="categoria"
+      placeholder="Categoría"
+      class="w-full rounded-lg border p-3"
+    >
+
+    @if (
+      productoForm.get('categoria')?.invalid &&
+      productoForm.get('categoria')?.touched
+    ) {
+
+      <p class="text-sm text-red-500">
+        Categoría inválida
+      </p>
+
+    }
+
+  </div>
+
+  <div>
+
+    <input
+      type="text"
+      formControlName="cantidad"
+      placeholder="Cantidad"
+      class="w-full rounded-lg border p-3"
+    >
+
+    @if (
+      productoForm.get('cantidad')?.invalid &&
+      productoForm.get('cantidad')?.touched
+    ) {
+
+      <p class="text-sm text-red-500">
+        Cantidad inválida
+      </p>
+
+    }
+
+  </div>
+
+    <div>
+
+    <input
+      type="text"
+      formControlName="precio"
+      placeholder="Precio"
+      class="w-full rounded-lg border p-3"
+    >
+
+    @if (
+      productoForm.get('precio')?.invalid &&
+      productoForm.get('precio')?.touched
+    ) {
+
+      <p class="text-sm text-red-500">
+        Precio inválido
+      </p>
+
+    }
+
+  </div>
+
+  <button
+    type="submit"
+    class="rounded-lg bg-black px-6 py-3 text-white"
+    [disabled]="productoForm.invalid"
+  >
+    Guardar
+  </button>
+
+</form>
